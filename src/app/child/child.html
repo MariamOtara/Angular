@@ -1,6 +1,25 @@
+<div class="all">
+<div class="buttons">
+
+<div class="forFilter">
+@for (item of categories; track $index) {
+    <button (click)="filterbycategory(item.id)">
+  {{item.name}}</button>
+  
+}
+
+<button (click)="filterbycategory(0)">All</button>
+</div>
+<div class="sort">
+<button (click)="sortbyprice(0)">Sort by Price</button>
+<button (click)="sortbyspiciness(0)">Sort by Spiciness</button>
+</div>
+</div>
+
+
 <div class="productCard">    
     
-   @for (item of products; track $index) {
+   @for (item of productscategoriefilter; track $index) {
     <div class="down">
     <div class="picture">
         <img [src]="item.image" [alt]="">
@@ -8,9 +27,11 @@
         <div class="product">
             <h2>{{item.name}}</h2>
             <p>{{item.price}} ლარი</p>
+            <p>სიცხარე: {{item.spiciness}}</p>
             <button (click)="onlick(item)">Details</button>           
         </div>
         </div>
    }    
  
+</div>
 </div>

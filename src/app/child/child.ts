@@ -290,4 +290,57 @@ products =
   }
 ]
 
+categories = [
+  {
+    "id": 1,
+    "name": "Salads"
+  },
+  {
+    "id": 2,
+    "name": "Soups"
+  },
+  {
+    "id": 3,
+    "name": "Chicken-Dishes"
+  },
+  {
+    "id": 4,
+    "name": "Beef-Dishes"
+  },
+  {
+    "id": 5,
+    "name": "Seafood-Dishes"
+  },
+  {
+    "id": 6,
+    "name": "Vegetable-Dishes"
+  },
+  {
+    "id": 7,
+    "name": "Bits&Bites"
+  },
+  {
+    "id": 8,
+    "name": "On-The-Side"
+  }
+]
+productscategoriefilter = this.products;
+filterbycategory (categoryId: number) {
+  if(categoryId === 0) {
+  this.productscategoriefilter=this.products;
+  }
+  else {
+   this.productscategoriefilter= this.products.filter((item) => item.categoryId === categoryId);}
+
+}
+
+
+sortbyprice(item: number) {
+  this.productscategoriefilter= [...this.productscategoriefilter].sort((a, b) => a.price - b.price);
+}
+sortbyspiciness(item: number) {
+  this.productscategoriefilter= [...this.productscategoriefilter].sort((a, b) => a.spiciness - b.spiciness);
+}
+
+
 }
